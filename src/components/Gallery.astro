@@ -1,0 +1,73 @@
+---
+// src/components/PhotoGallery.astro
+
+// Define the shape of the 'images' prop using TypeScript
+export interface Props {
+  images: {
+    thumb: string;
+    full: string;
+    alt: string;
+  }[];
+}
+
+// Get the images array from the props passed to the component
+const { images } = Astro.props;
+---
+
+<style is:global>
+  @import 'lightgallery/css/lightgallery.css';
+  @import 'lightgallery/css/lg-zoom.css';
+  @import 'lightgallery/css/lg-thumbnail.css';
+</style>
+
+<div id="photo-gallery" class="gallery-container">
+  {
+    images.map((image) => (
+      <a href={image.full} class="gallery-item" data-sub-html={`<h4>${image.alt}</h4>`}>
+        <img src={image.thumb} alt={image.alt} />
+      </a>
+    ))
+  }
+</div>
+
+<script is:inline>
+  import lightGallery from 'lightgallery';
+  import lgZoom from 'lightgallery/plugins/zoom';
+  import lgThumbnail from 'lightgallery/plugins/thumbnail';
+
+  // Wait for the page to fully load before running the script
+  document.addEventListener('DOMContentLoaded', () => {
+    const galleryElement = document.getElementById('photo-gallery');
+    if (galleryElement) {
+      lightGallery(galleryElement, {
+        plugins: [lgZoom, lgThumbnail],
+        speed: 500,
+        download: true, // Optional: disable the download button
+        controls: true,
+      });
+    }
+  });
+</script>
+
+<style>
+  .gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .gallery-item img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+  }
+</style>

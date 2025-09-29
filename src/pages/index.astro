@@ -1,16 +1,48 @@
 ---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+import PhotoGallery from '../components/Gallery.astro';
 
+// Create an array of your image objects.
+// The paths correspond to the files in your 'public/images/' folder.
+const myImages = [
+  { thumb: '/images/image1.webp', full: '/images/image1.webp', alt: 'A beautiful landscape' },
+  { thumb: '/images/image2.webp', full: '/images/image2.webp', alt: 'City skyline at night' },
+  { thumb: '/images/image3.webp', full: '/images/image3.webp', alt: 'Close-up of a flower' },
+  { thumb: '/images/image4.webp', full: '/images/image4.webp', alt: 'Architectural details' },
+  { thumb: '/images/image5.webp', full: '/images/image5.webp', alt: 'A wild animal' },
+  { thumb: '/images/image6.webp', full: '/images/image6.webp', alt: 'Abstract patterns' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <main>
+    <h1>My Awesome Photo Gallery 📸</h1>
+    <p>Click on any image to open the gallery.</p>
+    
+    <PhotoGallery images={myImages} />
+    
+  </main>
+</Layout>
+
+<style>
+  main {
+    margin: auto;
+    padding: 1rem;
+    width: 80vw;
+    max-width: calc(100% - 2rem);
+    color: white;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  h1 {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  p {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+</style>

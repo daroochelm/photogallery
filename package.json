@@ -9,6 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.14.1"
+    "astro": "^5.14.1",
+    "lg-thumbnail": "^1.2.1",
+    "lightgallery": "^2.9.0-beta.1"
   }
 }
